@@ -3,68 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hue Zigbee Install Code Decoder</title>
+  <title>Hue Zigbee Install Code Decoder — Home Assistant ZHA</title>
   <script type="module" src="/src/main.ts"></script>
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
-  <main class="max-w-2xl mx-auto px-4 py-8 sm:py-12 space-y-6">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-amber-500 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-zinc-950"
+  >
+    Skip to main content
+  </a>
+
+  <main id="main-content" class="max-w-2xl mx-auto px-4 py-6 sm:py-8 space-y-4">
     <!-- Compact Header -->
-    <header class="flex items-center justify-between border-b border-zinc-800 pb-4">
-      <div>
+    <header class="flex items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+      <div class="min-w-0">
         <h1 class="text-lg font-semibold tracking-tight text-zinc-100">Hue Zigbee Decoder</h1>
-        <p class="text-xs text-zinc-400">ZHA IEEE &amp; Install Code Extractor (CRC-16/X-25)</p>
+        <p class="text-xs text-zinc-400">
+          Decode Philips Hue Zigbee 3.0 stickers into Home Assistant <code class="font-mono text-zinc-300">zha.permit</code> YAML.
+        </p>
       </div>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-[11px] font-mono text-zinc-400">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <span class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-zinc-900 border border-zinc-800 px-2.5 py-1 text-[11px] font-mono text-zinc-300">
+        <span aria-hidden="true" class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
         100% Client-Side
       </span>
     </header>
 
     <!-- Input Card -->
-    <section class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-4 sm:p-5 space-y-4 shadow-lg">
+    <section aria-labelledby="input-heading" class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-4 sm:p-5 space-y-4 shadow-lg">
+      <h2 id="input-heading" class="sr-only">Decode Hue Zigbee Code</h2>
+
       <!-- Mode Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 rounded-lg bg-zinc-950 p-1 border border-zinc-800/80" role="tablist">
-        <button id="tab-camera" type="button" class="tab-btn rounded-md py-2 px-3 text-xs font-medium transition bg-zinc-800 text-zinc-100 shadow-sm">
+      <div
+        class="grid grid-cols-3 gap-1.5 rounded-lg bg-zinc-950 p-1 border border-zinc-800/80"
+        role="tablist"
+        aria-label="Input method"
+      >
+        <button
+          id="tab-camera"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-camera"
+          class="tab-btn cursor-pointer rounded-md py-2 px-3 text-xs font-medium transition bg-zinc-800 text-zinc-100 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
           Live Camera
         </button>
-        <button id="tab-upload" type="button" class="tab-btn rounded-md py-2 px-3 text-xs font-medium transition text-zinc-400 hover:text-zinc-200">
+        <button
+          id="tab-upload"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-upload"
+          class="tab-btn cursor-pointer rounded-md py-2 px-3 text-xs font-medium transition text-zinc-400 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
           Photo / Image
         </button>
-        <button id="tab-text" type="button" class="tab-btn rounded-md py-2 px-3 text-xs font-medium transition text-zinc-400 hover:text-zinc-200">
+        <button
+          id="tab-text"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-text"
+          class="tab-btn cursor-pointer rounded-md py-2 px-3 text-xs font-medium transition text-zinc-400 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
           Raw Payload
         </button>
       </div>
 
-      <!-- Concise Inline Input Hint -->
-      <p class="text-xs text-zinc-400 bg-zinc-950/70 border border-zinc-800/80 rounded-lg px-3 py-2 leading-relaxed">
-        Scan or paste the <strong class="text-zinc-200 font-medium">Zigbee 3.0 QR / Data Matrix</strong> on the Hue module or bulb (<code class="font-mono text-amber-300/90">Z:...$I:...</code> or <code class="font-mono text-amber-300/90">HUE:Z:...</code>)—not the 8-digit HomeKit setup code.
-      </p>
-
       <!-- Panel 1: Live Camera Scanner -->
-      <div id="panel-camera" class="space-y-3">
+      <div id="panel-camera" role="tabpanel" aria-labelledby="tab-camera" class="space-y-3">
         <div class="relative overflow-hidden rounded-lg bg-zinc-950 border border-zinc-800 aspect-video flex items-center justify-center">
-          <video id="camera-video" class="w-full h-full object-cover hidden" playsinline muted></video>
-          <div id="camera-placeholder" class="text-center p-4 space-y-2">
+          <video id="camera-video" class="w-full h-full object-cover hidden" playsinline muted aria-label="Camera preview"></video>
+          <div id="camera-placeholder" class="text-center p-4 space-y-2.5">
             <p class="text-xs text-zinc-400">Camera inactive. Point at the small Data Matrix or QR sticker.</p>
             <button
               id="btn-start-camera"
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-medium text-xs px-3.5 py-2 transition"
+              class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-medium text-xs px-3.5 py-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
             >
               Start Camera Scan
             </button>
           </div>
           <!-- Viewfinder reticle -->
-          <div id="camera-reticle" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div id="camera-reticle" aria-hidden="true" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
             <div class="w-44 h-44 border-2 border-amber-400/80 rounded-xl shadow-[0_0_0_9999px_rgba(9,9,11,0.55)]"></div>
           </div>
         </div>
         <div class="flex items-center justify-between text-xs">
-          <span id="camera-status" class="text-zinc-400 font-mono text-[11px]">Ready</span>
+          <span id="camera-status" aria-live="polite" class="text-zinc-400 font-mono text-[11px]">Ready</span>
           <button
             id="btn-stop-camera"
             type="button"
-            class="hidden rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 text-xs text-zinc-200 transition"
+            class="cursor-pointer hidden rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 text-xs text-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Stop Camera
           </button>
@@ -72,46 +103,57 @@
       </div>
 
       <!-- Panel 2: Image Upload / Photo Capture -->
-      <div id="panel-upload" class="hidden space-y-3">
-        <label
-          for="image-file"
-          class="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 hover:border-amber-500/60 bg-zinc-950/70 p-6 cursor-pointer transition text-center space-y-1.5"
-        >
-          <span class="text-xs font-medium text-zinc-200">Choose image or take a photo</span>
-          <span class="text-[11px] text-zinc-500">Supports PNG, JPG, WEBP containing QR or Data Matrix codes</span>
-          <input id="image-file" type="file" accept="image/*" capture="environment" class="hidden" />
-        </label>
+      <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload" hidden class="hidden space-y-3">
+        <div class="relative">
+          <input id="image-file" type="file" accept="image/*" capture="environment" class="sr-only peer" />
+          <label
+            id="upload-dropzone"
+            for="image-file"
+            class="flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-700 hover:border-amber-500/60 peer-focus-visible:border-amber-400 peer-focus-visible:ring-2 peer-focus-visible:ring-amber-400 data-[drag-active=true]:border-amber-400 data-[drag-active=true]:bg-amber-500/15 data-[drag-active=true]:ring-2 data-[drag-active=true]:ring-amber-400/60 bg-zinc-950/70 p-6 cursor-pointer transition text-center space-y-1.5"
+          >
+            <span id="upload-dropzone-title" class="pointer-events-none text-xs font-medium text-zinc-200">Choose, drop an image, or take a photo</span>
+            <span class="pointer-events-none text-[11px] text-zinc-400">Supports PNG, JPG, WEBP containing QR or Data Matrix codes</span>
+          </label>
+        </div>
         <div id="upload-preview-wrap" class="hidden flex items-center justify-between gap-3 rounded-lg bg-zinc-950 border border-zinc-800 p-2.5">
           <div class="flex items-center gap-3 min-w-0">
             <img id="upload-preview" alt="Uploaded barcode preview" class="h-12 w-12 rounded object-cover border border-zinc-800 shrink-0" />
-            <span id="upload-status" class="text-xs font-mono text-zinc-300 truncate">Decoding...</span>
+            <span id="upload-status" aria-live="polite" class="text-xs font-mono text-zinc-300 truncate">Decoding...</span>
           </div>
+          <button
+            id="btn-remove-image"
+            type="button"
+            class="cursor-pointer shrink-0 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 text-xs text-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            Remove
+          </button>
         </div>
       </div>
 
       <!-- Panel 3: Raw Payload Input -->
-      <div id="panel-text" class="hidden space-y-3">
+      <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden class="hidden space-y-3">
         <div class="relative">
+          <label for="raw-input" class="sr-only">Zigbee 3.0 payload or IEEE address and install code</label>
           <textarea
             id="raw-input"
             rows="3"
             spellcheck="false"
             placeholder="Z:001788010E787342$I:11223344556677889900AABBCCDDEEFF49BC"
-            class="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-500/70 focus:ring-1 focus:ring-amber-500/40 focus:outline-none p-3 font-mono text-xs text-zinc-100 placeholder-zinc-600 resize-none"
+            class="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-500/70 focus:ring-2 focus:ring-amber-400/60 focus:outline-none p-3 font-mono text-xs text-zinc-100 placeholder-zinc-500 resize-none"
           ></textarea>
         </div>
         <div class="flex items-center justify-between gap-2">
           <button
             id="btn-sample"
             type="button"
-            class="text-[11px] font-mono text-zinc-400 hover:text-amber-300 transition underline underline-offset-2"
+            class="cursor-pointer text-[11px] font-mono text-zinc-300 hover:text-amber-300 transition underline underline-offset-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Insert sample payload
           </button>
           <button
             id="btn-clear"
             type="button"
-            class="rounded-lg border border-zinc-800 bg-zinc-950 hover:bg-zinc-800 px-3 py-1.5 text-xs text-zinc-300 transition"
+            class="cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950 hover:bg-zinc-800 px-3 py-1.5 text-xs text-zinc-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Clear
           </button>
@@ -119,13 +161,13 @@
       </div>
 
       <!-- Status / Error Banner -->
-      <div id="status-banner" class="hidden rounded-lg px-3 py-2 text-xs font-mono border"></div>
+      <div id="status-banner" role="alert" aria-live="polite" class="hidden rounded-lg px-3 py-2 text-xs font-mono border"></div>
     </section>
 
     <!-- Output Card -->
-    <section id="output-card" class="hidden rounded-xl bg-zinc-900/90 border border-zinc-800 p-4 sm:p-5 space-y-4 shadow-lg">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-zinc-100">Decoded ZHA Parameters</h2>
+    <section id="output-card" aria-labelledby="output-heading" class="hidden rounded-xl bg-zinc-900/90 border border-zinc-800 p-4 sm:p-5 space-y-4 shadow-lg">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="output-heading" class="text-sm font-semibold text-zinc-100">Decoded ZHA Parameters</h2>
         <span id="crc-badge" class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-mono border"></span>
       </div>
 
@@ -134,13 +176,14 @@
         <!-- IEEE Address -->
         <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">IEEE Address (<code class="text-zinc-400">ieee</code>)</div>
+            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">IEEE Address (<code class="text-zinc-300">ieee</code>)</div>
             <div id="out-ieee" class="font-mono text-sm text-zinc-100 truncate mt-0.5"></div>
           </div>
           <button
             type="button"
             data-copy-target="out-ieee"
-            class="shrink-0 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] px-3 py-2 text-xs font-medium text-zinc-200 transition"
+            aria-label="Copy IEEE Address"
+            class="cursor-pointer shrink-0 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] px-3 py-2 text-xs font-medium text-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Copy
           </button>
@@ -149,13 +192,14 @@
         <!-- Install Code -->
         <div class="rounded-lg bg-zinc-950 border border-zinc-800 p-3 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">Install Code + CRC-16 (<code class="text-zinc-400">install_code</code>)</div>
+            <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Install Code + CRC-16 (<code class="text-zinc-300">install_code</code>)</div>
             <div id="out-install" class="font-mono text-xs sm:text-sm text-amber-300 break-all mt-0.5"></div>
           </div>
           <button
             type="button"
             data-copy-target="out-install"
-            class="shrink-0 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] px-3 py-2 text-xs font-medium text-zinc-200 transition"
+            aria-label="Copy Install Code"
+            class="cursor-pointer shrink-0 rounded-lg border border-zinc-800 bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] px-3 py-2 text-xs font-medium text-zinc-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             Copy
           </button>
@@ -169,24 +213,48 @@
           <button
             type="button"
             data-copy-target="out-yaml"
-            class="rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-zinc-950 font-medium text-xs px-3 py-1.5 transition"
+            aria-label="Copy Home Assistant zha.permit YAML"
+            class="cursor-pointer rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-zinc-950 font-medium text-xs px-3 py-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
           >
             Copy YAML
           </button>
         </div>
-        <pre id="out-yaml" class="rounded-lg bg-zinc-950 border border-zinc-800 p-3 font-mono text-xs text-zinc-200 overflow-x-auto leading-relaxed"></pre>
-      </div>
-
-      <!-- Concise Actionable Pairing Steps -->
-      <div class="rounded-lg bg-zinc-950/80 border border-zinc-800/90 p-3.5 space-y-1.5">
-        <div class="text-xs font-medium text-zinc-200">Pair in Home Assistant ZHA</div>
-        <ol class="list-decimal list-inside text-xs text-zinc-400 space-y-1 leading-relaxed">
-          <li>Open <strong class="text-zinc-200 font-medium">Developer Tools &rarr; Actions</strong> (or Services) and select <code class="font-mono text-zinc-300">zha.permit</code>.</li>
-          <li>Switch to <strong class="text-zinc-200 font-medium">YAML mode</strong>, paste the snippet above, and click <strong class="text-zinc-200 font-medium">Perform Action</strong>.</li>
-          <li>Power-cycle or hold the setup button on the Hue device within 60 seconds to join.</li>
-        </ol>
+        <pre id="out-yaml" tabindex="0" class="rounded-lg bg-zinc-950 border border-zinc-800 p-3 font-mono text-xs text-zinc-200 overflow-x-auto leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"></pre>
       </div>
     </section>
+
+    <!-- Always-Visible Pairing Steps -->
+    <section aria-labelledby="steps-heading" class="rounded-xl bg-zinc-900/60 border border-zinc-800/90 p-4 space-y-2">
+      <h2 id="steps-heading" class="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+        How to pair in Home Assistant ZHA
+      </h2>
+      <ol class="list-decimal list-inside text-xs text-zinc-300 space-y-1 leading-relaxed">
+        <li>Scan or paste the Hue Zigbee 3.0 sticker (<code class="font-mono text-amber-300">Z:...$I:...</code>, not the 8-digit HomeKit code).</li>
+        <li>Open <strong class="text-zinc-100 font-medium">Settings &rarr; Tools &rarr; Actions</strong> in Home Assistant and select <code class="font-mono text-amber-300">zha.permit</code>.</li>
+        <li>Switch to <strong class="text-zinc-100 font-medium">YAML mode</strong>, paste the generated snippet, and click <strong class="text-zinc-100 font-medium">Perform Action</strong>.</li>
+        <li>Power-cycle the Hue bulb (or put the Hue accessory into pairing mode) within 60 seconds to join.</li>
+      </ol>
+    </section>
+
+    <div id="copy-announcement" class="sr-only" aria-live="polite"></div>
+
+    <footer class="border-t border-zinc-800/80 pt-3 text-[11px] text-zinc-400 text-center">
+      Built <span id="build-time"></span>;
+      <a
+        id="source-link"
+        href="https://github.com/tkw1536/hue.everyone.wtf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-zinc-300 hover:text-amber-300 underline underline-offset-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+      >Source for version <span id="build-version"></span> on GitHub</a>.
+      By
+      <a
+        href="https://github.com/tkw1536"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-zinc-300 hover:text-amber-300 underline underline-offset-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+      >@tkw1536</a>.
+    </footer>
   </main>
 </body>
 </html>
