@@ -49,6 +49,11 @@ describe('Website UI & accessibility flow', () => {
     assert.ok(footer?.textContent?.includes('@tkw1536'));
     const sourceLink = doc.getElementById('source-link') as HTMLAnchorElement | null;
     assert.ok(sourceLink?.href.startsWith('https://github.com/tkw1536/hue.everyone.wtf'));
+
+    const csp = doc.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    const cspContent = csp?.getAttribute('content') || '';
+    assert.match(cspContent, /script-src 'self'/);
+    assert.match(cspContent, /img-src 'self' data:/);
   });
 
   it('switches tabs via click and arrow/Home/End keys', () => {
